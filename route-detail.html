@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线路详情 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .route-header {
+            position: relative;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        .route-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .route-header .header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 30px;
+            color: white;
+        }
+        .route-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .route-header .route-info {
+            display: flex;
+            gap: 30px;
+            font-size: 16px;
+        }
+        .route-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .route-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .route-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .route-spots {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .route-spots h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .spot-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid var(--light-border);
+            transition: all 0.3s ease;
+        }
+        .spot-card:hover {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+        }
+        .spot-card .spot-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .spot-card .spot-info {
+            flex: 1;
+        }
+        .spot-card h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .spot-card p {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        .spot-card .spot-arrow {
+            font-size: 20px;
+            color: var(--light-text);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .action-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .action-btn.primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .action-btn.primary:hover {
+            background-color: #a00d27;
+        }
+        .action-btn.secondary {
+            background-color: var(--light-bg);
+            color: var(--text);
+        }
+        .action-btn.secondary:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">雪山草地的回声</span>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="my-choice.html" class="nav-link">我的抉择</a>
+                <a href="spacetime-map.html" class="nav-link active">时空地图</a>
+                <a href="daily-stories.html" class="nav-link">每日故事</a>
+                <a href="personal-center.html" class="nav-link">个人中心</a>
+                <button class="login-btn" onclick="goToPage('login.html')">登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="container">
+        <!-- 线路详情 -->
+        <div class="route-header">
+            <img src="img/route-bg.jpg" alt="线路背景">
+            <div class="header-overlay">
+                <h1 id="routeName">长征核心事件线路</h1>
+                <div class="route-info">
+                    <span id="routeDays">行程天数：2天</span>
+                    <span id="routeDescription">了解红军长征战略决策过程的重要线路</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 线路介绍 -->
+        <div class="route-content">
+            <h2>线路介绍</h2>
+            <p id="routeFullDescription">这条线路串联了红军长征途中的核心会议和重大事件，包括两河口会议、卓克基会议、芦花会议、毛儿盖会议、巴西会议和包座战役，是了解红军长征战略决策过程的重要线路。</p>
+        </div>
+
+        <!-- 途经点位 -->
+        <div class="route-spots">
+            <h2>途经点位</h2>
+            <div id="routeSpotsList">
+                <!-- 点位列表将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <button class="action-btn primary" onclick="navigateToFirstSpot()">一键导航至首个点位</button>
+            <button class="action-btn secondary" onclick="goToPage('spacetime-map.html')">返回地图</button>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let routeId;
+        let routeData;
+
+        // 初始化页面
+        function init() {
+            // 获取URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            routeId = urlParams.get('id');
+
+            if (routeId) {
+                loadRouteDetail();
+            }
+        }
+
+        // 加载线路详情
+        function loadRouteDetail() {
+            fetch(`http://localhost:3000/api/routes/${routeId}`)
+                .then(response => response.json())
+                .then(data => {
+                    routeData = data;
+                    renderRouteDetail(data);
+                    renderRouteSpots(data.spots);
+                })
+                .catch(error => {
+                    console.error('加载线路详情失败:', error);
+                    alert('加载线路详情失败');
+                });
+        }
+
+        // 渲染线路详情
+        function renderRouteDetail(route) {
+            document.getElementById('routeName').textContent = route.name;
+            document.getElementById('routeDays').textContent = `行程天数：${route.days}天`;
+            document.getElementById('routeDescription').textContent = route.description;
+            document.getElementById('routeFullDescription').textContent = route.description;
+        }
+
+        // 渲染线路点位
+        function renderRouteSpots(spots) {
+            const spotsList = document.getElementById('routeSpotsList');
+            spotsList.innerHTML = '';
+
+            spots.forEach((spot, index) => {
+                const spotCard = document.createElement('div');
+                spotCard.className = 'spot-card';
+                spotCard.innerHTML = `
+                    <div class="spot-number">${index + 1}</div>
+                    <div class="spot-info">
+                        <h3>${spot.name}</h3>
+                        <p>${spot.address}</p>
+                    </div>
+                    <div class="spot-arrow">→</div>
+                `;
+                spotCard.onclick = () => {
+                    goToPage(`spot-detail.html?id=${spot.id}`);
+                };
+                spotsList.appendChild(spotCard);
+            });
+        }
+
+        // 一键导航至首个点位
+        function navigateToFirstSpot() {
+            if (routeData && routeData.spots && routeData.spots.length > 0) {
+                goToPage(`spot-detail.html?id=${routeData.spots[0].id}`);
+            }
+        }
+
+        // 页面加载完成后初始化
+        window.onload = init;
+    </script>
+</body>
+</html>

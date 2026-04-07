@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">登录</div>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- 个人中心页面 -->
+        <section class="personal-center">
+            <h1>个人中心</h1>
+            <div class="user-info">
+                <div class="user-avatar-large">用</div>
+                <h2 class="user-name">游客用户</h2>
+                <p>登录后查看个人信息</p>
+                <div class="user-stats">
+                    <div class="user-stat">
+                        <div class="user-stat-value">0</div>
+                        <div class="user-stat-label">学习时长</div>
+                    </div>
+                    <div class="user-stat">
+                        <div class="user-stat-value">0</div>
+                        <div class="user-stat-label">打卡天数</div>
+                    </div>
+                </div>
+            </div>
+            <div class="data-cards">
+                <div class="data-card">
+                    <div class="data-card-icon">🎭</div>
+                    <div class="data-card-value" id="experienceCount">0</div>
+                    <div class="data-card-label">已体验故事</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-icon">📍</div>
+                    <div class="data-card-value" id="checkinCount">0</div>
+                    <div class="data-card-label">已打卡点位</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-card-icon">🏆</div>
+                    <div class="data-card-value" id="achievementCount">0</div>
+                    <div class="data-card-label">已解锁成就</div>
+                </div>
+            </div>
+            <div class="function-list">
+                <div class="function-item" onclick="goToPage('learning-report.html')" style="cursor: pointer;">
+                    <div class="function-item-icon">📊</div>
+                    <div class="function-item-content">
+                        <h3 class="function-item-title">我的学习报告</h3>
+                        <p class="function-item-desc">查看学习数据和报告</p>
+                    </div>
+                    <div class="function-item-arrow">→</div>
+                </div>
+                <div class="function-item" onclick="goToPage('my-collection.html')" style="cursor: pointer;">
+                    <div class="function-item-icon">⭐</div>
+                    <div class="function-item-content">
+                        <h3 class="function-item-title">我的收藏</h3>
+                        <p class="function-item-desc">查看收藏的故事和素材</p>
+                    </div>
+                    <div class="function-item-arrow">→</div>
+                </div>
+                <div class="function-item" onclick="goToPage('my-contribution.html')" style="cursor: pointer;">
+                    <div class="function-item-icon">✍️</div>
+                    <div class="function-item-content">
+                        <h3 class="function-item-title">我的投稿</h3>
+                        <p class="function-item-desc">查看投稿状态和历史</p>
+                    </div>
+                    <div class="function-item-arrow">→</div>
+                </div>
+                <div class="function-item" onclick="goToPage('my-achievements.html')" style="cursor: pointer;">
+                    <div class="function-item-icon">🏅</div>
+                    <div class="function-item-content">
+                        <h3 class="function-item-title">我的成就</h3>
+                        <p class="function-item-desc">查看获得的成就和纪念章</p>
+                    </div>
+                    <div class="function-item-arrow">→</div>
+                </div>
+                <div class="function-item" onclick="goToPage('settings.html')" style="cursor: pointer;">
+                    <div class="function-item-icon">⚙️</div>
+                    <div class="function-item-content">
+                        <h3 class="function-item-title">设置与反馈</h3>
+                        <p class="function-item-desc">账号设置和意见反馈</p>
+                    </div>
+                    <div class="function-item-arrow">→</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+</body>
+</html>

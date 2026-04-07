@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回声故事库 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ideological-resources.html">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 回声故事库页面 -->
+        <section class="daily-stories">
+            <h1>回声故事库</h1>
+            <div class="story-filter">
+                <button class="story-filter-btn active">全部</button>
+                <button class="story-filter-btn">人物故事</button>
+                <button class="story-filter-btn">事件故事</button>
+                <button class="story-filter-btn">民族交融</button>
+                <button class="story-filter-btn">革命精神</button>
+            </div>
+            <!-- 今日推荐置顶卡片 -->
+            <div class="daily-story-card featured" style="border: 2px solid var(--primary-color); margin-bottom: 30px; box-shadow: 0 4px 12px rgba(200, 16, 46, 0.15);">
+                <div class="featured-badge" style="position: absolute; top: 10px; right: 10px; background-color: var(--primary-color); color: var(--white); padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold;">今日推荐</div>
+                <img src="img/安登榜烈士纪念地1.png" alt="羌族领袖安登榜参加红军" class="daily-story-card-img" style="height: 250px; object-fit: cover;">
+                <div class="daily-story-card-body" style="padding: 25px;">
+                    <h3 class="daily-story-card-title" style="font-size: 22px; margin-bottom: 10px; color: var(--primary-color);">羌族领袖安登榜参加红军</h3>
+                    <div class="daily-story-card-date" style="font-size: 14px; color: var(--light-text); margin-bottom: 10px;">2026-04-01</div>
+                    <div class="daily-story-card-info" style="margin-bottom: 15px;">
+                        <span style="font-size: 14px; color: var(--light-text);">阅读时长：10分钟</span>
+                    </div>
+                    <p class="daily-story-card-desc" style="margin-bottom: 20px; font-size: 16px; line-height: 1.6; color: var(--text-color);">1935年，北川松潘羌族土司安登榜，亲眼目睹国民党对羌民的苛捐杂税、残酷压迫，百姓民不聊生，毅然率众抗捐，却因此遭反动派重兵追杀，家园被焚毁，族人流离失所，陷入绝境。恰逢红军长征途经羌族地区，这支队伍严守纪律、秋毫无犯，秉持民族平等的初心，为安登榜与受难族人提供庇护，更向羌民宣传革命解放思想，承诺推翻反动压迫，让各族人民真正当家作主。</p>
+                    <div class="daily-story-source" style="font-style: italic; color: var(--light-text); margin-bottom: 20px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                        来源：阿坝州党史研究室、《红色羌族土司—安登榜》
+                    </div>
+                    <button class="daily-story-card-btn" onclick="goToPage('story-detail.html?story=andengbang')" style="background-color: var(--primary-color); color: var(--white); border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">阅读故事</button>
+                </div>
+            </div>
+            
+            <div class="story-list-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                <div class="daily-story-card" style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <img src="img/红原日干乔红军过草地遗址2.png" alt="藏族喇嘛为红军带路走出草地" class="daily-story-card-img" style="height: 200px; object-fit: cover;">
+                    <div class="daily-story-card-body" style="padding: 20px;">
+                        <h3 class="daily-story-card-title" style="font-size: 20px; margin-bottom: 10px; color: var(--primary-color);">藏族喇嘛为红军带路走出草地</h3>
+                        <div class="daily-story-card-date" style="font-size: 14px; color: var(--light-text); margin-bottom: 10px;">2026-03-31</div>
+                        <div class="daily-story-card-info" style="margin-bottom: 15px;">
+                            <span style="font-size: 14px; color: var(--light-text);">阅读时长：10分钟</span>
+                        </div>
+                        <p class="daily-story-card-desc" style="margin-bottom: 20px; font-size: 14px; line-height: 1.5; color: var(--text-color);">1936年，红军踏入渺无人烟的草地沼泽，断粮数日，气候恶劣、方向难辨，数千名战士深陷迷路与死亡的双重危机。国民党反动派不仅封锁所有出路，更恶意造谣"红军灭佛杀僧"，胁迫藏区寺庙与群众远离红军，妄图将红军困死在这片死亡之地。</p>
+                        <div class="daily-story-source" style="font-style: italic; color: var(--light-text); margin-bottom: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); font-size: 12px;">
+                            来源：百科、红军过草地史料、甘孜日报
+                        </div>
+                        <button class="daily-story-card-btn" onclick="goToPage('story-detail.html?story=lama')" style="background-color: var(--primary-color); color: var(--white); border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">阅读故事</button>
+                    </div>
+                </div>
+                <div class="daily-story-card" style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <img src="img/1 (1).jpg" alt="藏羌群众捐粮2000万斤支援红军" class="daily-story-card-img" style="height: 200px; object-fit: cover;">
+                    <div class="daily-story-card-body" style="padding: 20px;">
+                        <h3 class="daily-story-card-title" style="font-size: 20px; margin-bottom: 10px; color: var(--primary-color);">藏羌群众捐粮2000万斤支援红军</h3>
+                        <div class="daily-story-card-date" style="font-size: 14px; color: var(--light-text); margin-bottom: 10px;">2026-03-30</div>
+                        <div class="daily-story-card-info" style="margin-bottom: 15px;">
+                            <span style="font-size: 14px; color: var(--light-text);">阅读时长：10分钟</span>
+                        </div>
+                        <p class="daily-story-card-desc" style="margin-bottom: 20px; font-size: 14px; line-height: 1.5; color: var(--text-color);">1935-1936年，红军三大主力辗转阿坝十六个月，翻越四十余座海拔超四千米的雪山，数次踏入死亡草地，十余万大军粮尽弹绝，陷入前所未有的绝境。战士们只能挖野菜、嚼草根、煮皮带充饥，饥寒交迫之下，每天都有年轻的战士永远倒在雪地与草地中。</p>
+                        <div class="daily-story-source" style="font-style: italic; color: var(--light-text); margin-bottom: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); font-size: 12px;">
+                            来源：央视新闻、央广网、中共阿坝州委党史研究室《红军长征在阿坝》
+                        </div>
+                        <button class="daily-story-card-btn" onclick="goToPage('story-detail.html?story=donation')" style="background-color: var(--primary-color); color: var(--white); border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">阅读故事</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    </div>
+</body>
+</html>

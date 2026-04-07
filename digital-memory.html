@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字记忆库 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    登录
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 数字记忆库页面 -->
+        <section class="story-list">
+            <h1>长征数字记忆库</h1>
+            <div style="margin-bottom: 30px;">
+                <div style="position: relative; max-width: 600px; margin: 0 auto;">
+                    <input type="text" placeholder="搜索长征历史素材..." style="width: 100%; padding: 15px 50px; border: 1px solid #e0e0e0; border-radius: 25px; font-size: 16px;">
+                    <button style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background-color: #C8102E; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer;">🔍</button>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                <div class="nav-card">
+                    <div class="nav-icon">👥</div>
+                    <h3 class="nav-title">人物</h3>
+                    <p class="nav-desc">长征历史人物资料</p>
+                </div>
+                <div class="nav-card">
+                    <div class="nav-icon">📍</div>
+                    <h3 class="nav-title">地点</h3>
+                    <p class="nav-desc">红色点位历史资料</p>
+                </div>
+                <div class="nav-card">
+                    <div class="nav-icon">📅</div>
+                    <h3 class="nav-title">事件</h3>
+                    <p class="nav-desc">重大历史事件资料</p>
+                </div>
+                <div class="nav-card">
+                    <div class="nav-icon">📚</div>
+                    <h3 class="nav-title">文献</h3>
+                    <p class="nav-desc">历史文献和口述史</p>
+                </div>
+            </div>
+            <div>
+                <h2>热门素材</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <img src="img/红军长征在阿坝.jpg" alt="红军长征在阿坝" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">红军长征在阿坝</h3>
+                            <p class="content-desc">详细记录红军在阿坝州的历史过程和重要事件</p>
+                            <div class="content-info">
+                                <span>类型：文献</span>
+                                <span>发布日期：2015-09</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <img src="img/长征历史照片集.jpg" alt="长征历史照片集" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">长征历史照片集</h3>
+                            <p class="content-desc">珍贵的红军长征历史照片资料</p>
+                            <div class="content-info">
+                                <span>类型：影像</span>
+                                <span>发布日期：2020-10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <img src="img/长征口述史.jpg" alt="长征口述史" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">长征口述史</h3>
+                            <p class="content-desc">亲历者讲述的长征故事</p>
+                            <div class="content-info">
+                                <span>类型：口述史</span>
+                                <span>发布日期：2022-06</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    </div>
+</body>
+</html>

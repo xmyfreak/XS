@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <section class="login">
+        <div class="login-container">
+            <h1 class="login-title">雪山草地的回声</h1>
+            <form class="login-form" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">手机号</label>
+                    <input type="tel" name="phone" class="form-input" placeholder="请输入手机号" id="phone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">验证码</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" name="code" class="form-input" placeholder="请输入验证码" id="code" style="flex: 1;">
+                        <button type="button" class="code-btn" onclick="sendCode()" style="padding: 0 20px; background-color: var(--secondary-color); color: var(--white); border: none; border-radius: 8px; cursor: pointer;">获取验证码</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+            <div class="login-divider">
+                <span>其他登录方式</span>
+            </div>
+            <button class="wechat-login" onclick="wechatLogin()">
+                <span>💬</span>
+                <span>微信登录</span>
+            </button>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 处理登录
+        function handleLogin(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const code = document.getElementById('code').value;
+            
+            if (!phone || !code) {
+                alert('请输入手机号和验证码');
+                return false;
+            }
+            
+            // 模拟登录成功
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userPhone', phone);
+            
+            alert('登录成功！');
+            window.location.href = 'index.html';
+            return false;
+        }
+        
+        // 发送验证码
+        function sendCode() {
+            const phone = document.getElementById('phone').value;
+            if (!phone) {
+                alert('请输入手机号');
+                return;
+            }
+            
+            // 模拟发送验证码
+            alert('验证码已发送，请注意查收');
+            
+            // 倒计时
+            const codeBtn = document.querySelector('.code-btn');
+            let seconds = 60;
+            codeBtn.disabled = true;
+            codeBtn.textContent = `${seconds}s后重新获取`;
+            
+            const timer = setInterval(() => {
+                seconds--;
+                codeBtn.textContent = `${seconds}s后重新获取`;
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    codeBtn.disabled = false;
+                    codeBtn.textContent = '获取验证码';
+                }
+            }, 1000);
+        }
+        
+        // 微信登录
+        function wechatLogin() {
+            // 模拟微信登录成功
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userPhone', '微信用户');
+            
+            alert('微信登录成功！');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线路规划 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .route-plan {
+            padding: 20px 0;
+        }
+        .route-plan h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 36px;
+        }
+        .route-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .route-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .route-card:hover {
+            transform: translateY(-10px);
+        }
+        .route-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .route-card-body {
+            padding: 25px;
+        }
+        .route-card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .route-card-info {
+            display: inline-block;
+            background-color: var(--light-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+        .route-card-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .route-card-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .route-card-btn:hover {
+            background-color: #a80d24;
+        }
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #C8102E;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 线路规划页面 -->
+    <section class="route-plan">
+        <button class="back-button" onclick="goBack()">←</button>
+        <h1>长征主题线路规划</h1>
+        <div class="route-cards">
+            <div class="route-card">
+                <img src="img/长征路上的同行者.png" alt="长征核心事件线路" class="route-card-img">
+                <div class="route-card-body">
+                    <h3 class="route-card-title">长征核心事件线路</h3>
+                    <div class="route-card-info">
+                        <span>行程天数：2天</span>
+                    </div>
+                    <p class="route-card-desc">两河口会议旧址→卓克基会议旧址→芦花会议旧址→毛儿盖会议旧址→巴西会议旧址→包座战役遗址</p>
+                    <button class="route-card-btn" onclick="viewRouteDetail(1)">查看详情</button>
+                </div>
+            </div>
+            <div class="route-card">
+                <img src="img/夹金山红军长征1.png" alt="雪山草地壮歌线路" class="route-card-img">
+                <div class="route-card-body">
+                    <h3 class="route-card-title">雪山草地壮歌线路</h3>
+                    <div class="route-card-info">
+                        <span>行程天数：3天</span>
+                    </div>
+                    <p class="route-card-desc">夹金山红军长征遗址→雅克夏红军烈士墓→红原日干乔红军过草地遗址→松潘战役遗址</p>
+                    <button class="route-card-btn" onclick="viewRouteDetail(2)">查看详情</button>
+                </div>
+            </div>
+            <div class="route-card">
+                <img src="img/扎西.png" alt="民族交融同心线路" class="route-card-img">
+                <div class="route-card-body">
+                    <h3 class="route-card-title">民族交融同心线路</h3>
+                    <div class="route-card-info">
+                        <span>行程天数：2天</span>
+                    </div>
+                    <p class="route-card-desc">土门战役遗址→安登榜烈士纪念地→卓克基会议旧址→巴西会议旧址</p>
+                    <button class="route-card-btn" onclick="viewRouteDetail(3)">查看详情</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 查看线路详情
+        function viewRouteDetail(routeId) {
+            // 这里可以实现线路详情页的跳转或弹窗
+            alert(`查看线路 ${routeId} 的详细信息`);
+            // 未来可以跳转到线路详情页
+            // goToPage(`route-detail.html?id=${routeId}`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ideological-resources.html">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+
+    <!-- 轮播Banner -->
+    <div class="banner">
+        <div class="banner-slide active">
+            <img src="img/雪山草地的回声.png" alt="项目核心定位+90周年献礼">
+            <div class="banner-content">
+                <h2 class="banner-title">雪山草地的回声</h2>
+                <p class="banner-desc">藏羌汉多民族红色基因数字活化公益项目纯公益·零门槛·永久免费</p>
+                <button class="banner-btn" onclick="checkLoginAndGo('my-choice.html')">立即体验</button>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <img src="img/1 (1).jpg" alt="红色火种进校园">
+            <div class="banner-content">
+                <h2 class="banner-title">红色火种进校园</h2>
+                <p class="banner-desc">让红色思政走进乡村课堂 3年覆盖100所乡村学校·10万+青少年</p>
+                <button class="banner-btn" onclick="goToPage('public-welfare.html')">了解公益</button>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <img src="img/1 (3).jpg" alt="红色记忆守护">
+            <div class="banner-content">
+                <h2 class="banner-title">红色记忆守护</h2>
+                <p class="banner-desc">抢救正在消失的长征记忆 3年完成100人次口述史抢救采集</p>
+                <button class="banner-btn" onclick="goToPage('digital-memory.html')">查看档案</button>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <img src="img/长征路上的同行者.png" alt="90周年主题活动">
+            <div class="banner-content">
+                <h2 class="banner-title">90周年主题活动</h2>
+                <p class="banner-desc">长征胜利90周年主题打卡 打卡红色点位·解锁专属电子纪念章</p>
+                <button class="banner-btn" onclick="goToPage('spacetime-map.html')">立即参与</button>
+            </div>
+        </div>
+        <!-- 轮播控制按钮 -->
+        <button class="banner-control prev" onclick="prevSlide()">←</button>
+        <button class="banner-control next" onclick="nextSlide()">→</button>
+        <!-- 轮播指示器 -->
+        <div class="banner-indicators">
+            <div class="banner-indicator active" onclick="goToSlide(0)"></div>
+            <div class="banner-indicator" onclick="goToSlide(1)"></div>
+            <div class="banner-indicator" onclick="goToSlide(2)"></div>
+            <div class="banner-indicator" onclick="goToSlide(3)"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 90周年专题入口 -->
+        <section class="anniversary-banner">
+            <div class="anniversary-content">
+                <h2>长征胜利90周年专题 | 藏羌汉民族交融特展</h2>
+                <p>包含互动故事、点位纪念、作品征集等内容</p>
+                <button class="anniversary-btn" onclick="goToPage('my-choice.html')">立即参与</button>
+            </div>
+        </section>
+        
+        <!-- 核心功能导航 -->
+        <section class="core-nav">
+            <h2>核心功能</h2>
+            <div class="nav-grid">
+                <div class="nav-card" onclick="goToPage('my-choice.html')">
+                    <div class="nav-icon">📖</div>
+                    <h3 class="nav-title">我的抉择</h3>
+                    <p class="nav-desc">藏羌汉角色沉浸式互动叙事，亲历长征抉择</p>
+                </div>
+                <div class="nav-card" onclick="goToPage('spacetime-map.html')">
+                    <div class="nav-icon">🗺️</div>
+                    <h3 class="nav-title">时空地图</h3>
+                    <p class="nav-desc">红军长征在阿坝全点位导览，藏汉双语讲解</p>
+                </div>
+                <div class="nav-card" onclick="goToPage('daily-stories.html')">
+                    <div class="nav-icon">💬</div>
+                    <h3 class="nav-title">回声故事库</h3>
+                    <p class="nav-desc">藏羌援红军微故事，每日更新鲜篇</p>
+                </div>
+                <div class="nav-card" onclick="goToPage('digital-memory.html')">
+                    <div class="nav-icon">📚</div>
+                    <h3 class="nav-title">公益数字档案库</h3>
+                    <p class="nav-desc">长征口述史与史料，免费开放查阅</p>
+                </div>
+                <div class="nav-card" onclick="goToPage('red-village.html')">
+                    <div class="nav-icon">🏞️</div>
+                    <h3 class="nav-title">村寨回声</h3>
+                    <p class="nav-desc">红色村寨公益展示，免费文旅导览</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 最新公益动态 -->
+        <section class="latest-news">
+            <h2>最新公益动态</h2>
+            <div class="news-grid">
+                <div class="news-card" onclick="goToPage('public-welfare.html')">
+                    <h3 class="news-title">2026.4 首批5所阿坝乡村学校完成公益对接</h3>
+                    <p class="news-desc">我们已成功与阿坝州5所乡村学校建立公益对接，为他们提供了必要的教育资源和支持。</p>
+                </div>
+                <div class="news-card" onclick="goToPage('public-welfare.html')">
+                    <h3 class="news-title">第5位长征亲历者后代口述史采集完成</h3>
+                    <p class="news-desc">我们完成了第5位长征亲历者后代的口述史采集工作，记录了珍贵的历史记忆。</p>
+                </div>
+                <div class="news-card" onclick="goToPage('public-welfare.html')">
+                    <h3 class="news-title">《雪山草地的回声》网页V1.0正式上线</h3>
+                    <p class="news-desc">我们的网页V1.0版本已经正式上线，欢迎大家访问和使用。</p>
+                </div>
+            </div>
+            <p style="font-size: 12px; color: var(--light-text); text-align: center; margin-top: 15px; font-style: italic;">所有成果真实可查，全程接受社会监督</p>
+        </section>
+
+        <!-- 推荐内容区 -->
+        <section class="recommended">
+            <h2>推荐内容</h2>
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('stories')">最新故事</button>
+                    <button class="tab-btn" onclick="showTab('spots')">热门打卡点位</button>
+                </div>
+                <div id="stories" class="content-grid">
+                    <div class="content-card" onclick="goToPage('story-detail.html')">
+                        <img src="img/安登榜烈士纪念地1.png" alt="羌族领袖安登榜参加红军" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">羌族领袖安登榜参加红军</h3>
+                            <p class="content-desc">安登榜是松潘县羌族世袭土司，1935年红军长征到达松潘后，他被红军的民族政策、革命理想打动，毅然带领群众参加红军...</p>
+                            <div class="content-info">
+                                <span>阅读时长：5分钟</span>
+                                <span>发布日期：2026-04-01</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card" onclick="goToPage('story-detail.html')">
+                        <img src="img/红原日干乔红军过草地遗址2.png" alt="藏族喇嘛为红军带路走出草地" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">藏族喇嘛为红军带路走出草地</h3>
+                            <p class="content-desc">在红军穿越草地的关键时刻，一位藏族喇嘛冒着生命危险为红军带路，帮助红军走出了茫茫草地...</p>
+                            <div class="content-info">
+                                <span>阅读时长：6分钟</span>
+                                <span>发布日期：2026-03-31</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card" onclick="goToPage('story-detail.html')">
+                        <img src="img/1 (1).jpg" alt="藏羌群众捐粮2000万斤支援红军" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">藏羌群众捐粮2000万斤支援红军</h3>
+                            <p class="content-desc">阿坝各族群众宁可牺牲自家生存希望，也要倾其所有支援红军，先后捐献粮食2000多万斤、牲畜20多万头...</p>
+                            <div class="content-info">
+                                <span>阅读时长：7分钟</span>
+                                <span>发布日期：2026-03-30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="spots" class="content-grid" style="display: none;">
+                    <div class="content-card" onclick="goToPage('spacetime-map.html')">
+                        <img src="img/两河口会议1.png" alt="两河口会议旧址" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">两河口会议旧址</h3>
+                            <p class="content-desc">位于阿坝州小金县，是红军长征途中决定北上抗日战略方针的关键会议旧址，全国重点文物保护单位。</p>
+                            <div class="content-info">
+                                <span>打卡人数：1532</span>
+                                <span>开放时间：9:00-17:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card" onclick="goToPage('spacetime-map.html')">
+                        <img src="img/巴西会议旧址1.png" alt="巴西会议旧址" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">巴西会议旧址</h3>
+                            <p class="content-desc">位于阿坝州若尔盖县，是红军长征途中挽救党和红军的生死攸关会议旧址，全国重点文物保护单位。</p>
+                            <div class="content-info">
+                                <span>打卡人数：1258</span>
+                                <span>开放时间：8:00-18:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card" onclick="goToPage('spacetime-map.html')">
+                        <img src="img/夹金山红军长征1.png" alt="夹金山红军长征遗址" class="content-img">
+                        <div class="content-body">
+                            <h3 class="content-title">夹金山红军长征遗址</h3>
+                            <p class="content-desc">位于阿坝州小金县，是红军长征翻越的第一座大雪山，全国重点文物保护单位、红色旅游经典景区。</p>
+                            <div class="content-info">
+                                <span>打卡人数：986</span>
+                                <span>开放时间：全天</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    </div>
+</body>
+</html>

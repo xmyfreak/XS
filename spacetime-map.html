@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时空地图 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 高德地图安全密钥配置 -->
+    <script type="text/javascript">
+      window._AMapSecurityConfig = {
+        securityJsCode: '383fe95639a77a41ac4ea0a3efb327a7',
+      }
+    </script>
+    <!-- 高德地图API -->
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=024b855ef6041d7e4eecb6b2f4528f56"></script>
+    <style>
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        .map-top-bar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .map-title {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #C8102E;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .search-box {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .search-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+        }
+        .map-bottom-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .map-control-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .map-control-btn:hover {
+            background-color: #C8102E;
+            color: white;
+        }
+        .map-points-list {
+            margin-top: 40px;
+        }
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .point-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .point-card:hover {
+            transform: translateY(-5px);
+        }
+        .point-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .point-card p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .point-card p:first-of-type {
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 时空地图页面 -->
+    <section class="spacetime-map">
+        <div class="map-container">
+            <!-- 地图顶部栏 -->
+            <div class="map-top-bar">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <div class="map-title">时空地图</div>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="搜索红色点位..." id="searchInput">
+                    <button onclick="searchSpots()" style="background: none; border: none; cursor: pointer;">🔍</button>
+                </div>
+            </div>
+            <!-- 地图容器 -->
+            <div id="map"></div>
+            <!-- 地图底部功能栏 -->
+            <div class="map-bottom-bar">
+                <button class="map-control-btn" onclick="locateMe()">我的位置</button>
+                <button class="map-control-btn" onclick="goToPage('route-plan.html')">线路规划</button>
+                <button class="map-control-btn" onclick="goToPage('my-checkin.html')">我的打卡</button>
+            </div>
+        </div>
+        <div class="map-points-list">
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">核心红色点位</h2>
+            <div class="points-grid" id="pointsGrid"></div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let map;
+        let markers = [];
+        let spotsData = [];
+        
+        // 初始化地图
+        function initMap() {
+            try {
+                // 创建地图实例（不使用复杂控件和主题）
+                map = new AMap.Map('map', {
+                    zoom: 10,
+                    center: [102.9343, 32.9641], // 阿坝州中心位置
+                    // 移除mapStyle，使用默认样式
+                });
+                
+                // 简化地图初始化，只添加基本功能
+                // 加载点位数据
+                loadSpots();
+            } catch (error) {
+                console.error('地图初始化失败:', error);
+                // 显示提示信息
+                document.getElementById('map').innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background-color: #f5f5f5; text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🗺️</div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;">地图加载失败</h3>
+                        <p style="color: var(--light-text); margin-bottom: 20px;">请配置高德地图API密钥以使用地图功能</p>
+                        <div style="background-color: white; padding: 15px; border-radius: 8px; font-size: 12px; color: #666;">
+                            <p>1. 访问 https://lbs.amap.com/</p>
+                            <p>2. 注册账号并创建应用</p>
+                            <p>3. 获取Web端JS API的Key</p>
+                            <p>4. 在spacetime-map.html中替换"您的高德地图API密钥"</p>
+                        </div>
+                    </div>
+                `;
+                // 仍然加载点位数据用于列表展示
+                loadSpots();
+            }
+        }
+        
+        // 加载点位数据
+        function loadSpots() {
+            // 清空现有点位
+            document.getElementById('pointsGrid').innerHTML = '';
+            
+            // 直接使用模拟数据，确保只有12个点位
+            const mockData = [
+                { id: 1, name: '两河口会议旧址', address: '阿坝州小金县两河口镇两河村', location: '31.3947,102.3617', official_position: '红军长征途中决定北上抗日战略方针的关键会议旧址、全国重点文物保护单位、全国爱国主义教育基地' },
+                { id: 2, name: '卓克基会议旧址', address: '阿坝州马尔康市卓克基镇西索村', location: '31.9467,102.2278', official_position: '红军长征途中中央政治局常委会议旧址、全国重点文物保护单位、长征国家文化公园核心点位' },
+                { id: 3, name: '芦花会议旧址', address: '阿坝州黑水县芦花镇泽盖村', location: '32.0833,102.9244', official_position: '红军长征途中统一军事指挥、加强民族团结的重要会议旧址、四川省重点文物保护单位' },
+                { id: 4, name: '毛儿盖会议旧址', address: '阿坝州松潘县毛儿盖镇索花村', location: '33.6667,103.5333', official_position: '红军长征途中决定草地行军路线的关键会议旧址、全国重点文物保护单位' },
+                { id: 5, name: '巴西会议旧址', address: '阿坝州若尔盖县巴西镇班佑村', location: '33.5333,102.9333', official_position: '红军长征途中挽救党和红军的生死攸关会议旧址、全国重点文物保护单位、长征国家文化公园核心点位' },
+                { id: 6, name: '包座战役遗址', address: '阿坝州若尔盖县包座乡', location: '33.4667,103.1333', official_position: '红军长征途中打通北上通道的关键战役遗址、四川省重点文物保护单位' },
+                { id: 7, name: '夹金山红军长征遗址', address: '阿坝州小金县达维镇', location: '31.3333,102.3333', official_position: '红军长征翻越的第一座大雪山、全国重点文物保护单位、红色旅游经典景区' },
+                { id: 8, name: '雅克夏红军烈士墓', address: '阿坝州黑水县芦花镇雅克夏雪山垭口', location: '32.1333,102.9667', official_position: '全国海拔最高的红军烈士墓、四川省重点文物保护单位、爱国主义教育基地' },
+                { id: 9, name: '红原日干乔红军过草地遗址', address: '阿坝州红原县瓦切镇', location: '33.3333,102.5333', official_position: '红军长征过草地核心遗址、全国重点文物保护单位、长征国家文化公园核心展示区' },
+                { id: 10, name: '土门战役遗址', address: '阿坝州茂县土门镇', location: '31.6333,103.8667', official_position: '红军长征进入阿坝州的首场重大战役遗址、四川省重点文物保护单位' },
+                { id: 11, name: '安登榜烈士纪念地', address: '阿坝州松潘县镇坪乡', location: '32.6667,103.6333', official_position: '红军长征中第一位羌族土司革命烈士纪念地、四川省爱国主义教育基地' },
+                { id: 12, name: '松潘战役遗址', address: '阿坝州松潘县川主寺镇', location: '32.6667,103.7333', official_position: '红军长征途中重大战役遗址、红军长征纪念碑碑园所在地、全国重点文物保护单位、全国爱国主义教育示范基地' }
+            ];
+            spotsData = mockData;
+            renderSpotList(mockData);
+            addMarkers(mockData);
+            addRoutePath(mockData);
+        }
+        
+        // 渲染点位列表
+        function renderSpotList(spots) {
+            const pointsGrid = document.getElementById('pointsGrid');
+            pointsGrid.innerHTML = '';
+            
+            spots.forEach(spot => {
+                const pointCard = document.createElement('div');
+                pointCard.className = 'point-card';
+                pointCard.onclick = function() {
+                    goToPage(`spot-detail.html?id=${spot.id}`);
+                };
+                
+                pointCard.innerHTML = `
+                    <h3>${spot.name}</h3>
+                    <p>${spot.address}</p>
+                    <p>${spot.official_position}</p>
+                `;
+                
+                pointsGrid.appendChild(pointCard);
+            });
+        }
+        
+        // 在地图上添加标记
+        function addMarkers(spots) {
+            if (!map) return; // 如果地图未初始化，直接返回
+            
+            // 清除现有标记
+            markers.forEach(marker => {
+                map.remove(marker);
+            });
+            markers = [];
+            
+            spots.forEach(spot => {
+                const [lat, lng] = spot.location.split(',').map(Number);
+                
+                const marker = new AMap.Marker({
+                    position: [lng, lat],
+                    title: spot.name,
+                    icon: new AMap.Icon({
+                        size: new AMap.Size(30, 30),
+                        image: 'https://webapi.amap.com/theme/v1.3/markers/n/mark_r.png',
+                        imageSize: new AMap.Size(30, 30)
+                    }),
+                    label: {
+                        content: spot.name,
+                        offset: new AMap.Pixel(0, -35),
+                        direction: 'top',
+                        style: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            borderColor: '#C8102E',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            padding: '5px 8px',
+                            fontSize: '12px',
+                            color: '#333'
+                        }
+                    }
+                });
+                
+                marker.on('click', function() {
+                    goToPage(`spot-detail.html?id=${spot.id}`);
+                });
+                
+                map.add(marker);
+                markers.push(marker);
+            });
+        }
+        
+        // 添加长征线路
+        function addRoutePath(spots) {
+            if (!map) return; // 如果地图未初始化，直接返回
+            
+            // 按地理位置排序，形成线路
+            const routePath = spots.slice(0, 6).map(spot => {
+                const [lat, lng] = spot.location.split(',').map(Number);
+                return [lng, lat];
+            });
+            
+            if (routePath.length > 1) {
+                const polyline = new AMap.Polyline({
+                    path: routePath,
+                    strokeColor: '#C8102E',
+                    strokeWeight: 4,
+                    strokeOpacity: 0.8
+                });
+                polyline.setMap(map);
+            }
+        }
+        
+        // 搜索点位
+        function searchSpots() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) {
+                renderSpotList(spotsData);
+                addMarkers(spotsData);
+                return;
+            }
+            
+            const filteredSpots = spotsData.filter(spot => {
+                return spot.name.includes(keyword) || 
+                       spot.address.includes(keyword) || 
+                       spot.official_position.includes(keyword);
+            });
+            
+            renderSpotList(filteredSpots);
+            addMarkers(filteredSpots);
+        }
+        
+        // 定位我的位置
+        function locateMe() {
+            if (!map) {
+                alert('地图功能未启用，请先配置高德地图API密钥');
+                return;
+            }
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        // 移动地图到当前位置
+                        map.setCenter([lng, lat]);
+                        map.setZoom(15);
+                        
+                        // 添加当前位置标记
+                        const marker = new AMap.Marker({
+                            position: [lng, lat],
+                            title: '我的位置',
+                            icon: new AMap.Icon({
+                                size: new AMap.Size(30, 30),
+                                image: 'https://webapi.amap.com/theme/v1.3/markers/n/mark_b.png',
+                                imageSize: new AMap.Size(30, 30)
+                            })
+                        });
+                        map.add(marker);
+                    },
+                    function(error) {
+                        console.error('定位失败:', error);
+                        alert('定位失败，请检查位置权限');
+                    }
+                );
+            } else {
+                alert('您的浏览器不支持地理定位');
+            }
+        }
+        
+        // 页面加载完成后初始化地图
+        window.addEventListener('DOMContentLoaded', initMap);
+    </script>
+</body>
+</html>

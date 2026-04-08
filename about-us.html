@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 关于我们页面样式 */
+        .about-us {
+            padding: 30px 0;
+        }
+        
+        .about-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 12px;
+        }
+        
+        .about-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .about-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .about-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .about-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .about-section h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .about-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .about-section ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .about-section li {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 40px 0;
+        }
+        
+        .team-card {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .team-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .team-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ideological-resources.html">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 关于我们页面 -->
+        <section class="about-us">
+            <div class="about-header">
+                <h1>关于我们</h1>
+                <p>红途数字实践团 · 传承红色基因 · 践行公益使命</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>关于《雪山草地的回声》</h2>
+                <p>《雪山草地的回声》是国内首个聚焦阿坝藏羌汉多民族交融长征故事的纯公益沉浸式互动叙事平台，由西华师范大学红途数字实践团自主开发运营，响应国家文化数字化战略与铸牢中华民族共同体意识要求，紧扣红军长征胜利90周年主题，以数字技术活化阿坝红色基因，助力基层红色资源抢救性保护与青少年思政教育创新。</p>
+                <p>本平台坚守纯公益、零盈利、无商业经营核心定位，无商业广告、无付费入口、无强制注册，所有核心功能永久免费向阿坝州基层红色场馆、川内乡村中小学及社会公众开放。</p>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="about-section">
+                <h2>我们提供的核心服务</h2>
+                <ul>
+                    <li><strong>沉浸式红色思政学习：</strong>第一人称互动叙事、微观民族故事音频、分年龄段红色研学内容，破解传统思政教育共情不足的痛点，让青少年从"旁观者"变为"参与者"</li>
+                    <li><strong>基层场馆轻量化数字化：</strong>免费提供红色点位入驻、内容更新、展陈二维码生成及可视化后台运维培训，零成本解决基层场馆"建不起、用不好、不会维护"的数字化难题</li>
+                    <li><strong>阿坝红色文旅公益导览：</strong>精准标注阿坝州10个核心长征红色点位，提供藏汉双语语音讲解、路线规划与周边红色村寨文化公益展示</li>
+                    <li><strong>红色史料公益开放：</strong>逐步建成国内首个聚焦阿坝多民族长征故事的公益数字档案库，免费向学校、场馆、研究机构开放查阅与使用</li>
+                </ul>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="about-section">
+                <h2>我们的公益承诺</h2>
+                <ul>
+                    <li>所有收入100%反哺红色公益服务，无任何个人薪酬与分红</li>
+                    <li>核心功能永久免费，绝不以红色文化谋取任何商业利益</li>
+                    <li>所有内容经团队初审-指导教师二审-专家顾问三审三级审核，确保史实准确、导向正确、民族合规</li>
+                    <li>建立"三级梯队传承+指导教师托底"长效运营机制，持续更新内容，实现项目长期稳定运行</li>
+                </ul>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="about-section">
+                <h2>使用说明</h2>
+                <ul>
+                    <li>本平台无需下载、无需注册，扫码即开，适配手机、平板、电脑、场馆大屏全场景设备</li>
+                    <li>普通用户访问无需提供任何个人信息，所有数据严格加密存储，全程保障隐私安全</li>
+                    <li>如需申请场馆入驻、红色思政轻量化资源包领取或公益合作，请通过页面底部公益邮箱联系我们</li>
+                    <li>欢迎社会公众监督我们的公益运营，提出宝贵意见与建议</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+    
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>

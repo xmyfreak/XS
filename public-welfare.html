@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公益行动 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 公益行动页面样式 */
+        .public-welfare {
+            padding: 30px 0;
+        }
+        
+        .public-welfare-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 12px;
+        }
+        
+        .public-welfare-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .public-welfare-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .public-welfare-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .public-welfare-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .public-welfare-section h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .public-welfare-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .public-welfare-card {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .public-welfare-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .public-welfare-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .public-welfare-card .date {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+        
+        .public-welfare-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .public-welfare-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ideological-resources.html">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 公益行动页面 -->
+        <section class="public-welfare">
+            <div class="public-welfare-header">
+                <h1>公益行动</h1>
+                <p>我们致力于通过各种公益活动，传承长征精神，促进民族交融，为阿坝地区的发展贡献力量</p>
+            </div>
+            
+            <div class="public-welfare-section">
+                <h2>最新公益进展</h2>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年4月</div>
+                    <h4>首批5所阿坝乡村学校完成公益对接</h4>
+                    <p>我们已成功与阿坝州5所乡村学校建立公益对接，为他们提供了必要的教育资源和支持。包括捐赠书籍、教学设备、体育用品等，同时组织志愿者定期开展教学辅导活动。</p>
+                    <p>通过这次对接，我们希望能够为乡村学校的孩子们提供更好的学习环境，激发他们的学习兴趣，帮助他们树立正确的价值观和人生观。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年3月</div>
+                    <h4>第5位长征亲历者后代口述史采集完成</h4>
+                    <p>我们完成了第5位长征亲历者后代的口述史采集工作，记录了珍贵的历史记忆。通过对这些历史见证者的采访，我们能够更真实地了解长征的历史，传承长征精神。</p>
+                    <p>采集的口述史内容将被整理成文字和视频资料，存入公益数字档案库，供后人查阅和学习。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年2月</div>
+                    <h4>《雪山草地的回声》网页V1.0正式上线</h4>
+                    <p>我们的网页V1.0版本已经正式上线，欢迎大家访问和使用。网页包含了我的抉择、时空地图、回声故事库、公益数字档案库、村寨回声等核心功能，为用户提供了一个了解长征历史、参与公益活动的平台。</p>
+                    <p>我们将不断完善网页功能，为用户提供更好的体验。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年3月</div>
+                    <h4>红色村寨保护计划启动</h4>
+                    <p>我们启动了红色村寨保护计划，为阿坝州3个红色村寨提供数字化保护和文化传承支持。包括对村寨历史建筑的数字化记录、传统习俗的收集整理、以及红色文化的挖掘和传播。</p>
+                    <p>通过这个计划，我们希望能够保护和传承红色村寨的历史文化，让更多人了解和认识这些具有重要历史意义的村寨。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年4月</div>
+                    <h4>青少年红色教育夏令营筹备中</h4>
+                    <p>我们正在筹备2026年暑期红色教育夏令营，计划组织100名青少年重走长征路，感受革命精神。夏令营将包括参观红色景点、听老红军讲故事、参与社会实践等活动。</p>
+                    <p>通过这次夏令营，我们希望能够让青少年更加深入地了解长征历史，传承和弘扬长征精神，培养他们的爱国主义情怀和社会责任感。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+                
+                <div class="public-welfare-card">
+                    <div class="date">2026年3月</div>
+                    <h4>长征史料数字化项目进展顺利</h4>
+                    <p>我们已完成100份长征史料的数字化处理，建立了初步的数字档案库，免费向社会开放。这些史料包括照片、文献、口述史等多种形式，为研究长征历史提供了重要的资料。</p>
+                    <p>我们将继续收集和数字化更多的长征史料，不断丰富数字档案库的内容，为传承和弘扬长征精神做出更大的贡献。</p>
+                    <button class="public-welfare-btn">查看详细报告</button>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="public-welfare-section">
+                <h2>公益项目</h2>
+                
+                <h3>红色火种进校园</h3>
+                <p>我们通过各种形式的活动，将长征精神和红色文化带入校园，激发学生的爱国情怀和民族自豪感。包括开展主题班会、演讲比赛、征文活动、红色文化展览等。</p>
+                
+                <h3>红色记忆守护</h3>
+                <p>我们致力于收集、整理和保存长征历史资料，包括口述史、老照片、文物等，建立公益数字档案库，为后人留下珍贵的历史记忆。</p>
+                
+                <h3>村寨回声</h3>
+                <p>我们关注阿坝地区的红色村寨，通过开展公益活动，促进村寨的发展和文化传承。包括为村寨提供必要的基础设施建设、开展文化活动、推广特色产业等。</p>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="public-welfare-section">
+                <h2>参与方式</h2>
+                <p>如果您想参与我们的公益活动，可以通过以下方式：</p>
+                <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 20px;">
+                    <li>成为志愿者，参与我们的公益活动</li>
+                    <li>捐赠物资或资金，支持我们的公益项目</li>
+                    <li>分享我们的公益活动，扩大影响力</li>
+                    <li>提供长征历史资料，丰富我们的档案库</li>
+                </ul>
+                <button class="public-welfare-btn" style="margin-right: 10px;" onclick="checkLogin('volunteer')">成为志愿者</button>
+                <button class="public-welfare-btn" onclick="checkLogin('donate')">捐赠支持</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    </div>
+</body>
+</html>

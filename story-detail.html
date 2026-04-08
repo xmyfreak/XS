@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事详情 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 故事详情页面样式 */
+        .story-detail {
+            padding: 30px 0;
+        }
+        
+        .story-detail-header {
+            position: relative;
+            height: 400px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .story-detail-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .story-detail-header-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: var(--white);
+        }
+        
+        .story-detail-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .story-detail-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .story-detail-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .story-detail-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .story-detail-source {
+            font-style: italic;
+            color: var(--light-text);
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .story-detail-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .story-detail-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .story-detail-btn.primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .story-detail-btn.secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 故事详情页面 -->
+        <section class="story-detail">
+            <div class="story-detail-header">
+                <img id="storyDetailImage" src="img/an-deng-bang-memorial-1.png" alt="故事封面">
+                <div class="story-detail-header-content">
+                    <h1 id="storyDetailTitle" class="story-detail-title">羌族领袖安登榜参加红军</h1>
+                    <div class="story-detail-meta">
+                        <span id="storyDetailDate">2026-04-01</span>
+                        <span id="storyDetailReadTime">阅读时长：10分钟</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="story-detail-content">
+                <div id="storyDetailContent">
+                    <p>1935年，北川松潘羌族土司安登榜，亲眼目睹国民党对羌民的苛捐杂税、残酷压迫，百姓民不聊生，毅然率众抗捐，却因此遭反动派重兵追杀，家园被焚毁，族人流离失所，陷入绝境。恰逢红军长征途经羌族地区，这支队伍严守纪律、秋毫无犯，秉持民族平等的初心，为安登榜与受难族人提供庇护，更向羌民宣传革命解放思想，承诺推翻反动压迫，让各族人民真正当家作主。</p>
+                    <p>民族危亡之际，安登榜摒弃个人安危，毅然率领羌族群众投身红军，成为红军队伍中第一位羌族领袖。他组建番民游击队，凭借对阿坝地形的熟知，为红军筹粮、带路、探险，多次带领队伍避开国民党埋伏，冲破雪山草地的重重险阻。他深入各个羌寨，用质朴的话语向乡亲们讲述红军的为民初心，带动千余名羌民踊跃参军，为红军北上抗日提供了至关重要的人力与物资支撑。1935年8月，安登榜在为红军筹粮的途中，不幸遭遇国民党伏击，壮烈牺牲，用年轻的生命践行了"为羌民谋解放"的铮铮誓言。</p>
+                </div>
+                <div id="storyDetailSource" class="story-detail-source">
+                    来源：阿坝州党史研究室、《红色羌族土司—安登榜》
+                </div>
+            </div>
+            
+            <div class="story-detail-actions">
+                <button class="story-detail-btn primary">分享故事</button>
+                <button class="story-detail-btn secondary" onclick="goToPage('daily-stories.html')">返回故事库</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 所有故事的详细内容
+        const stories = {
+            // 羌族领袖安登榜参加红军
+            andengbang: {
+                title: "羌族领袖安登榜参加红军",
+                image: "img/an-deng-bang-memorial-1.png",
+                date: "2026-04-01",
+                readTime: "阅读时长：10分钟",
+                content: [
+                    "1935年，北川松潘羌族土司安登榜，亲眼目睹国民党对羌民的苛捐杂税、残酷压迫，百姓民不聊生，毅然率众抗捐，却因此遭反动派重兵追杀，家园被焚毁，族人流离失所，陷入绝境。恰逢红军长征途经羌族地区，这支队伍严守纪律、秋毫无犯，秉持民族平等的初心，为安登榜与受难族人提供庇护，更向羌民宣传革命解放思想，承诺推翻反动压迫，让各族人民真正当家作主。",
+                    "民族危亡之际，安登榜摒弃个人安危，毅然率领羌族群众投身红军，成为红军队伍中第一位羌族领袖。他组建番民游击队，凭借对阿坝地形的熟知，为红军筹粮、带路、探险，多次带领队伍避开国民党埋伏，冲破雪山草地的重重险阻。他深入各个羌寨，用质朴的话语向乡亲们讲述红军的为民初心，带动千余名羌民踊跃参军，为红军北上抗日提供了至关重要的人力与物资支撑。1935年8月，安登榜在为红军筹粮的途中，不幸遭遇国民党伏击，壮烈牺牲，用年轻的生命践行了\"为羌民谋解放\"的铮铮誓言。"
+                ],
+                source: "来源：阿坝州党史研究室、《红色羌族土司—安登榜》"
+            },
+            // 藏族喇嘛为红军带路走出草地
+            lama: {
+                title: "藏族喇嘛为红军带路走出草地",
+                image: "img/hong-yuan-gan-ri-qiao-site-2.png",
+                date: "2026-03-31",
+                readTime: "阅读时长：10分钟",
+                content: [
+                    "1936年，红军踏入渺无人烟的草地沼泽，断粮数日，气候恶劣、方向难辨，数千名战士深陷迷路与死亡的双重危机。国民党反动派不仅封锁所有出路，更恶意造谣\"红军灭佛杀僧\"，胁迫藏区寺庙与群众远离红军，妄图将红军困死在这片死亡之地。",
+                    "甘孜白利寺五世格达活佛与一众喇嘛，亲眼见证红军即便饥寒交迫，也绝不踏入寺庙惊扰神明，即便自身虚弱，仍主动帮藏民修补帐篷、医治牲畜、照料老小，深知这是一支真正为百姓谋幸福的正义之师。格达活佛不顾反动派的威逼恐吓，毅然派出30名精通草地地形的喇嘛化身向导，为红军指引方向；同时打开寺庙粮仓，将珍藏的青稞、酥油悉数捐出，收留八百余名红军重伤员并悉心医治照料。喇嘛们手持经幡，踏过沼泽、穿过瘴气，用藏民的生存智慧，一步步带领红军走出绝境，书写了藏汉民族团结的动人篇章。"
+                ],
+                source: "来源：百科、红军过草地史料、甘孜日报"
+            },
+            // 藏羌群众捐粮2000万斤支援红军
+            donation: {
+                title: "藏羌群众捐粮2000万斤支援红军",
+                image: "img/long-march-1.jpg",
+                date: "2026-03-30",
+                readTime: "阅读时长：10分钟",
+                content: [
+                    "1935-1936年，红军三大主力辗转阿坝十六个月，翻越四十余座海拔超四千米的雪山，数次踏入死亡草地，十余万大军粮尽弹绝，陷入前所未有的绝境。战士们只能挖野菜、嚼草根、煮皮带充饥，饥寒交迫之下，每天都有年轻的战士永远倒在雪地与草地中。",
+                    "彼时的阿坝，藏羌群众总人口仅20万，人均年粮不足500斤，每户牲畜不足两头，物资本就极度匮乏。加之国民党反动派以\"株连九族\"严酷威慑，层层封锁村寨，严禁百姓向红军提供任何物资，白色恐怖笼罩整片藏羌大地。但藏羌儿女亲眼所见，红军战士宁愿露宿风雪，也不踏入百姓帐篷半步；宁愿忍饥挨饿，也会帮百姓挑水劈柴、修补围栏，这份赤诚与坚守深深打动了所有人。",
+                    "藏族牧民牵出家中赖以生存的牦牛、绵羊，拿出珍藏的青稞、酥油；羌族乡亲挖开地窖，取出过冬的全部存粮，甚至砸锅煮粮，只为让红军吃上一口热饭。他们冒着杀头的危险，用马背驮、用肩膀扛，翻雪山、过溪流，将粮食与牲畜源源不断送往红军营地。累计捐献粮食超2000万斤，各类牲畜20余万头，近千名群众为掩护运粮队伍，惨遭国民党反动派杀害。这份跨越民族的无私奉献，让红军成功走出雪山草地，完成彪炳史册的长征壮举，铸就中国革命史上独有的\"牦牛革命\"。"
+                ],
+                source: "来源：央视新闻、央广网、中共阿坝州委党史研究室《红军长征在阿坝》"
+            }
+        };
+        
+        // 从URL中获取故事参数
+        function getStoryFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const story = urlParams.get('story');
+            return story && stories[story] ? story : 'andengbang';
+        }
+        
+        // 初始化故事详情
+        function initStoryDetail() {
+            const storyKey = getStoryFromUrl();
+            const story = stories[storyKey];
+            
+            // 更新标题
+            document.getElementById('storyDetailTitle').textContent = story.title;
+            
+            // 更新图片
+            document.getElementById('storyDetailImage').src = story.image;
+            
+            // 更新日期和阅读时长
+            document.getElementById('storyDetailDate').textContent = story.date;
+            document.getElementById('storyDetailReadTime').textContent = story.readTime;
+            
+            // 更新内容
+            const contentContainer = document.getElementById('storyDetailContent');
+            contentContainer.innerHTML = '';
+            story.content.forEach(paragraph => {
+                const p = document.createElement('p');
+                p.textContent = paragraph;
+                contentContainer.appendChild(p);
+            });
+            
+            // 更新来源
+            document.getElementById('storyDetailSource').textContent = story.source;
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', initStoryDetail);
+    </script>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+</body>
+</html>

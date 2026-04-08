@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的成就 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">登录</div>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- 我的成就页面 -->
+        <section class="my-achievements">
+            <h1 style="color: var(--primary-color); margin-bottom: 30px; font-size: 36px;">我的成就</h1>
+            
+            <div class="achievements-summary" style="background-color: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-around; align-items: center;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; font-weight: bold; color: var(--primary-color);" id="totalAchievements">0</div>
+                        <div style="color: var(--light-text); margin-top: 10px;">已获得成就</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; font-weight: bold; color: var(--secondary-color);" id="totalBadges">0</div>
+                        <div style="color: var(--light-text); margin-top: 10px;">已解锁徽章</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="achievements-list" id="achievementsList">
+                <div class="achievement-item" style="background-color: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">🎯</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 5px;">初次体验</h3>
+                        <p style="color: var(--light-text); font-size: 14px;">完成第一次故事体验</p>
+                    </div>
+                    <div style="color: var(--light-text);" id="achievement1">未解锁</div>
+                </div>
+                
+                <div class="achievement-item" style="background-color: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">📚</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 5px;">故事达人</h3>
+                        <p style="color: var(--light-text); font-size: 14px;">完成3个故事体验</p>
+                    </div>
+                    <div style="color: var(--light-text);" id="achievement2">未解锁</div>
+                </div>
+                
+                <div class="achievement-item" style="background-color: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">🏆</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 5px;">长征专家</h3>
+                        <p style="color: var(--light-text); font-size: 14px;">完成5个故事体验</p>
+                    </div>
+                    <div style="color: var(--light-text);" id="achievement3">未解锁</div>
+                </div>
+                
+                <div class="achievement-item" style="background-color: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">📍</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 5px;">打卡新手</h3>
+                        <p style="color: var(--light-text); font-size: 14px;">累计打卡3天</p>
+                    </div>
+                    <div style="color: var(--light-text);" id="achievement4">未解锁</div>
+                </div>
+                
+                <div class="achievement-item" style="background-color: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; align-items: center; gap: 20px;">
+                    <div style="font-size: 48px;">🔥</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 5px;">坚持达人</h3>
+                        <p style="color: var(--light-text); font-size: 14px;">累计打卡7天</p>
+                    </div>
+                    <div style="color: var(--light-text);" id="achievement5">未解锁</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 加载成就数据
+        function loadAchievements() {
+            const experienceCount = parseInt(localStorage.getItem('experienceCount') || '0');
+            const checkinRecords = JSON.parse(localStorage.getItem('checkinRecords') || '[]');
+            const checkinCount = checkinRecords.length;
+            
+            // 计算成就数
+            let achievementCount = 0;
+            
+            // 初次体验
+            if (experienceCount >= 1) {
+                document.getElementById('achievement1').textContent = '已解锁';
+                document.getElementById('achievement1').style.color = '#28a745';
+                achievementCount++;
+            }
+            
+            // 故事达人
+            if (experienceCount >= 3) {
+                document.getElementById('achievement2').textContent = '已解锁';
+                document.getElementById('achievement2').style.color = '#28a745';
+                achievementCount++;
+            }
+            
+            // 长征专家
+            if (experienceCount >= 5) {
+                document.getElementById('achievement3').textContent = '已解锁';
+                document.getElementById('achievement3').style.color = '#28a745';
+                achievementCount++;
+            }
+            
+            // 打卡新手
+            if (checkinCount >= 3) {
+                document.getElementById('achievement4').textContent = '已解锁';
+                document.getElementById('achievement4').style.color = '#28a745';
+                achievementCount++;
+            }
+            
+            // 坚持达人
+            if (checkinCount >= 7) {
+                document.getElementById('achievement5').textContent = '已解锁';
+                document.getElementById('achievement5').style.color = '#28a745';
+                achievementCount++;
+            }
+            
+            document.getElementById('totalAchievements').textContent = achievementCount;
+            document.getElementById('totalBadges').textContent = achievementCount;
+        }
+        
+        window.addEventListener('DOMContentLoaded', loadAchievements);
+    </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的打卡 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .my-checkin {
+            padding: 20px 0;
+        }
+        .my-checkin h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 36px;
+        }
+        .checkin-stats {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            flex: 1;
+        }
+        .stat-item .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .stat-item .stat-label {
+            font-size: 16px;
+            color: var(--light-text);
+        }
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: width 0.5s ease;
+        }
+        .checkin-tabs {
+            border-bottom: 2px solid var(--light-border);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 3px solid transparent;
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active,
+        .tab-btn:hover {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .tab-content {
+            margin-bottom: 40px;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        #checkinList {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .checkin-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .checkin-card:hover {
+            transform: translateY(-5px);
+        }
+        .checkin-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .checkin-card p {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        .checkin-card .checkin-time {
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        .checkin-card .checkin-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .checkin-card .badge-info {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .checkin-card .detail-btn {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s ease;
+        }
+        .checkin-card .detail-btn:hover {
+            background-color: #a80d24;
+        }
+        #badgesList {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .badge-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .badge-card:hover {
+            transform: translateY(-5px);
+        }
+        .badge-icon {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .badge-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.3), transparent, rgba(255,255,255,0.3));
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .badge-icon span {
+            font-size: 40px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        .badge-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .badge-card p {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        .badge-card .spot-btn {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s ease;
+        }
+        .badge-card .spot-btn:hover {
+            background-color: #a80d24;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            color: var(--light-text);
+        }
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #C8102E;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 我的打卡页面 -->
+    <section class="my-checkin">
+        <button class="back-button" onclick="goBack()">←</button>
+        <h1>我的打卡足迹</h1>
+        
+        <div class="checkin-stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div id="checkedCount" class="stat-number">0</div>
+                    <div class="stat-label">已打卡</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">总点位</div>
+                </div>
+                <div class="stat-item">
+                    <div id="checkinDays" class="stat-number">0</div>
+                    <div class="stat-label">累计天数</div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </div>
+        
+        <div class="checkin-tabs">
+            <button class="tab-btn active" onclick="switchTab('footprint')">打卡足迹</button>
+            <button class="tab-btn" onclick="switchTab('badges')">纪念章墙</button>
+        </div>
+        
+        <div class="tab-content">
+            <!-- 打卡足迹Tab -->
+            <div id="footprint-tab" class="tab-pane active">
+                <div id="checkinList">
+                    <!-- 打卡记录将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 纪念章墙Tab -->
+            <div id="badges-tab" class="tab-pane">
+                <div id="badgesList">
+                    <!-- 纪念章将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 页面加载完成后获取打卡数据
+        window.addEventListener('DOMContentLoaded', function() {
+            loadCheckinData();
+            // 确保默认激活的标签按钮文字颜色是白色
+            const activeTabBtn = document.querySelector('.tab-btn.active');
+            if (activeTabBtn) {
+                activeTabBtn.style.color = '#fff';
+            }
+        });
+        
+        // 加载打卡数据
+        function loadCheckinData() {
+            const userPhone = localStorage.getItem('userPhone');
+            if (!userPhone) {
+                document.getElementById('checkinList').innerHTML = '<div class="empty-state">请先登录</div>';
+                document.getElementById('badgesList').innerHTML = '<div class="empty-state">请先登录</div>';
+                return;
+            }
+            
+            // 直接使用模拟数据，确保内容立即显示
+            document.getElementById('checkedCount').textContent = '3';
+            document.getElementById('checkinDays').textContent = '3';
+            document.getElementById('progressBar').style.width = '25%';
+            
+            const mockCheckins = [
+                { id: 1, spot_id: 1, name: '两河口会议旧址', address: '阿坝州小金县两河口镇两河村', checkin_time: '2026-04-01 10:30:00', badge_name: '北上曙光' },
+                { id: 2, spot_id: 2, name: '卓克基会议旧址', address: '阿坝州马尔康市卓克基镇西索村', checkin_time: '2026-04-02 14:20:00', badge_name: '土司官寨的星火' },
+                { id: 3, spot_id: 3, name: '芦花会议旧址', address: '阿坝州黑水县芦花镇泽盖村', checkin_time: '2026-04-03 09:15:00', badge_name: '芦花同心' }
+            ];
+            const mockBadges = [
+                { spotId: 1, spotName: '两河口会议旧址', badgeName: '北上曙光' },
+                { spotId: 2, spotName: '卓克基会议旧址', badgeName: '土司官寨的星火' },
+                { spotId: 3, spotName: '芦花会议旧址', badgeName: '芦花同心' }
+            ];
+            renderCheckinList(mockCheckins);
+            renderBadgesList(mockBadges);
+        }
+        
+        // 渲染打卡记录
+        function renderCheckinList(checkins) {
+            const checkinList = document.getElementById('checkinList');
+            if (checkins.length === 0) {
+                checkinList.innerHTML = '<div class="empty-state">暂无打卡记录</div>';
+                return;
+            }
+            
+            checkinList.innerHTML = '';
+            checkins.forEach(checkin => {
+                const checkinCard = document.createElement('div');
+                checkinCard.className = 'checkin-card';
+                checkinCard.innerHTML = `
+                    <h3>${checkin.name}</h3>
+                    <p>${checkin.address}</p>
+                    <p class="checkin-time">打卡时间：${checkin.checkin_time}</p>
+                    <div class="checkin-footer">
+                        <span class="badge-info">获得纪念章：${checkin.badge_name}</span>
+                        <button class="detail-btn" onclick="goToPage('spot-detail.html?id=${checkin.spot_id}')">查看详情</button>
+                    </div>
+                `;
+                checkinList.appendChild(checkinCard);
+            });
+        }
+        
+        // 渲染纪念章墙
+        function renderBadgesList(badges) {
+            const badgesList = document.getElementById('badgesList');
+            if (badges.length === 0) {
+                badgesList.innerHTML = '<div class="empty-state">暂无纪念章</div>';
+                return;
+            }
+            
+            badgesList.innerHTML = '';
+            badges.forEach(badge => {
+                const badgeCard = document.createElement('div');
+                badgeCard.className = 'badge-card';
+                badgeCard.innerHTML = `
+                    <div class="badge-icon">
+                        <span>🏆</span>
+                    </div>
+                    <h3>${badge.badgeName}</h3>
+                    <p>${badge.spotName}</p>
+                    <button class="spot-btn" onclick="goToPage('spot-detail.html?id=${badge.spotId}')">查看点位</button>
+                `;
+                badgesList.appendChild(badgeCard);
+            });
+        }
+        
+        // 切换标签
+        function switchTab(tabId) {
+            // 隐藏所有标签内容
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.style.display = 'none';
+                pane.classList.remove('active');
+            });
+            
+            // 显示选中的标签内容
+            const selectedPane = document.getElementById(`${tabId}-tab`);
+            selectedPane.style.display = 'block';
+            selectedPane.classList.add('active');
+            
+            // 更新标签按钮状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.color = '';
+            });
+            event.target.classList.add('active');
+            event.target.style.color = '#fff';
+        }
+    </script>
+</body>
+</html>

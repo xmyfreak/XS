@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动剧情 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 互动剧情样式 */
+        .interactive-story {
+            min-height: 100vh;
+            background-color: #1a1a1a;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .story-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+        
+        .story-back {
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--white);
+            padding: 10px;
+            border-radius: 50%;
+            background-color: rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .story-back:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .story-progress {
+            flex: 1;
+            margin: 0 20px;
+            height: 6px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .story-progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .story-music {
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--white);
+            padding: 10px;
+            border-radius: 50%;
+            background-color: rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .story-music:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .story-content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .story-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            z-index: 1;
+        }
+        
+        .story-text {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            font-size: 24px;
+            line-height: 1.8;
+            margin-bottom: 60px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            padding: 30px;
+            background-color: rgba(0,0,0,0.8);
+            border-radius: 20px;
+            border-bottom-left-radius: 5px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .story-text::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: -15px;
+            width: 0;
+            height: 0;
+            border-top: 15px solid transparent;
+            border-right: 20px solid rgba(0,0,0,0.8);
+            border-bottom: 0 solid transparent;
+        }
+        
+        .story-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .story-choices {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 30px;
+            margin-top: 60px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .story-choices.show {
+            display: flex;
+        }
+        
+        .choice-btn {
+            padding: 20px 40px;
+            background-color: rgba(200, 16, 46, 0.9);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 250px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .choice-btn:hover {
+            background-color: rgba(160, 12, 36, 0.9);
+            transform: translateY(-5px);
+        }
+        
+        .story-controls {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            z-index: 2;
+        }
+        
+        .control-btn {
+            padding: 12px 24px;
+            background-color: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .audio-player {
+            position: absolute;
+            bottom: 120px;
+            left: 20px;
+            z-index: 2;
+            background-color: rgba(0,0,0,0.6);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .audio-player audio {
+            width: 200px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-content {
+                padding: 0 20px;
+            }
+            
+            .story-text {
+                font-size: 20px;
+                padding: 20px;
+            }
+            
+            .story-choices {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .choice-btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .story-controls {
+                gap: 15px;
+            }
+            
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <div class="page-container">
+    <!-- 互动剧情页面 -->
+    <section class="interactive-story">
+        <div class="story-header">
+            <div class="story-back" onclick="goBack()">←</div>
+            <div class="story-progress">
+                <div class="story-progress-bar" id="progressBar"></div>
+            </div>
+            <div class="story-music" onclick="toggleAudio()">🎵</div>
+        </div>
+        <div class="story-content">
+            <img src="img/long-march-1.jpg" alt="故事背景" class="story-bg">
+            <div class="story-text" id="storyText">红军已经断粮七天。</div>
+            <div class="story-choices" id="storyChoices">
+                <button class="choice-btn" onclick="goToPage('ending-a.html')">冒着危险，悄悄把粮食和牦牛送给红军</button>
+                <button class="choice-btn" onclick="goToPage('ending-b.html')">先躲藏观望，保全家人，再看情况决定</button>
+            </div>
+        </div>
+        <div class="audio-player">
+            <audio id="storyAudio" controls>
+                <source src="#" type="audio/mpeg">
+                您的浏览器不支持音频播放。
+            </audio>
+        </div>
+        <div class="story-controls">
+            <button class="control-btn prev-btn" onclick="prevText()">上一段</button>
+            <button class="control-btn auto-btn" onclick="toggleAutoPlay()">自动播放: 开</button>
+            <button class="control-btn next-btn" onclick="nextText()">下一段</button>
+        </div>
+    </section>
+    </div>
+    <script src="js/script.js"></script>
+    <script>
+        // 所有故事的内容
+        const stories = {
+            // 全部板块：长征路上的同心者
+            all: {
+                title: "长征路上的同心者",
+                background: "img/long-march-companions.png",
+                texts: [
+                    "1935-1936年，红军转战阿坝十六个月，深陷雪山绝境、死亡草地，粮尽弹绝、举步维艰。",
+                    "国民党反动派以灭族之祸严酷威逼藏羌群众，各族儿女与红军战士，共同站在生死大义的抉择路口。",
+                    "每一步选择都关乎革命存亡与民族未来。",
+                    "你是长征路上的同心者，面对生死抉择，你将如何选择？"
+                ],
+                choices: [
+                    {
+                        text: "隔岸观火，自保避祸，拒绝向绝境中的红军伸出援手",
+                        next: "ending-a.html?story=all&choice=a"
+                    },
+                    {
+                        text: "以命赴义，同心共济，倾其所有守护革命火种",
+                        next: "ending-b.html?story=all&choice=b"
+                    }
+                ]
+            },
+            // 藏族故事：牦牛革命
+            tibetan: {
+                title: "藏族青年·扎西",
+                background: "img/zha-xi.png",
+                texts: [
+                    "1936年阿坝深冬，风雪封山、滴水成冰，寒风如刀割般肆虐。",
+                    "扎西家中仅有半袋细青稞、两头瘦牦牛，是卧病在床的阿妈与全家熬过寒冬的唯一生计。",
+                    "国民党反动派张贴狰狞告示，明令\"接济红军者，株连九族，鸡犬不留\"。",
+                    "远处红军营地的篝火，在漫天风雪中微弱飘摇，随时会被严寒吞噬。",
+                    "扎西，你将如何选择？"
+                ],
+                choices: [
+                    {
+                        text: "藏粮躲牛，闭门不出，任由红军在饥寒绝境中苦苦挣扎",
+                        next: "ending-a.html?story=tibetan&choice=a"
+                    },
+                    {
+                        text: "踏雪冒死，牵牦送粮，瞒着反动派奔赴红军营地",
+                        next: "ending-b.html?story=tibetan&choice=b"
+                    }
+                ]
+            },
+            // 羌族故事：红色土司
+            qiang: {
+                title: "羌族阿妈·卓玛",
+                background: "img/qiang-mother.png",
+                texts: [
+                    "1935年松潘大地，儿子安登榜身为羌族领袖，因反抗国民党苛捐杂税与民族压迫，遭反动派重兵追杀。",
+                    "红军过境，宣扬民族平等理念，承诺护佑羌民周全。",
+                    "而国民党反动派放言，窝藏安登榜便夷平整个村寨。",
+                    "卓玛立于家族存亡与民族解放的夹缝之中，进退皆是生死考验。",
+                    "卓玛，你将如何选择？"
+                ],
+                choices: [
+                    {
+                        text: "劝子投降，交出红军，换取村寨与家族的片刻苟安",
+                        next: "ending-a.html?story=qiang&choice=a"
+                    },
+                    {
+                        text: "挺身掩护，助子参军，与红军并肩为羌民争自由、谋解放",
+                        next: "ending-b.html?story=qiang&choice=b"
+                    }
+                ]
+            },
+            // 红军故事：金色的鱼钩
+            redarmy: {
+                title: "红军老班长·老李",
+                background: "img/golden-hook-old-li.png",
+                texts: [
+                    "1935年草地茫茫无际，断粮多日、沼泽四伏，危机四伏。",
+                    "老李带着三名重病掉队的小战士艰难前行，野菜掘尽、生机渺茫。",
+                    "一枚用缝衣针做成的鱼钩，成了全队唯一的求生希望。",
+                    "小战士孱弱的生命，全系于他的一念抉择。",
+                    "老李，你将如何选择？"
+                ],
+                choices: [
+                    {
+                        text: "留粮自食，独寻生路，任由重病战友在草地中凋零",
+                        next: "ending-a.html?story=redarmy&choice=a"
+                    },
+                    {
+                        text: "制钩钓鱼，舍己喂兵，自己嚼草根、咽树皮，以命守护战友",
+                        next: "ending-b.html?story=redarmy&choice=b"
+                    }
+                ]
+            }
+        };
+        
+        let currentStory = 'all'; // 默认故事
+        let currentTextIndex = 0;
+        let autoPlay = true;
+        let autoPlayInterval = null;
+        let audio = document.getElementById('storyAudio');
+        let storyText = document.getElementById('storyText');
+        let storyChoices = document.getElementById('storyChoices');
+        let progressBar = document.getElementById('progressBar');
+        let autoBtn = document.querySelector('.auto-btn');
+        let storyBg = document.querySelector('.story-bg');
+        
+        // 从URL中获取故事参数
+        function getStoryFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const story = urlParams.get('story');
+            return story && stories[story] ? story : 'all';
+        }
+        
+        // 获取当前故事的内容
+        function getCurrentStory() {
+            return stories[currentStory];
+        }
+        
+        // 显示当前文本
+        function showText(index) {
+            const story = getCurrentStory();
+            storyText.textContent = story.texts[index];
+            storyText.classList.remove('show');
+            setTimeout(() => {
+                storyText.classList.add('show');
+            }, 100);
+            
+            // 更新进度条
+            updateProgress();
+            
+            // 检查是否到达最后一段文本
+            if (index === story.texts.length - 1) {
+                setTimeout(() => {
+                    showChoices();
+                }, 2000);
+            } else {
+                storyChoices.classList.remove('show');
+            }
+        }
+        
+        // 显示选择按钮
+        function showChoices() {
+            const story = getCurrentStory();
+            storyChoices.innerHTML = '';
+            
+            story.choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.className = 'choice-btn';
+                button.textContent = choice.text;
+                button.onclick = function() {
+                    goToPage(choice.next);
+                };
+                storyChoices.appendChild(button);
+            });
+            
+            storyChoices.classList.add('show');
+        }
+        
+        // 更新进度条
+        function updateProgress() {
+            const story = getCurrentStory();
+            const progress = (currentTextIndex + 1) / story.texts.length * 100;
+            progressBar.style.width = progress + '%';
+        }
+        
+        // 下一段
+        function nextText() {
+            const story = getCurrentStory();
+            if (currentTextIndex < story.texts.length - 1) {
+                currentTextIndex++;
+                showText(currentTextIndex);
+                // 重新启动自动播放，确保只有一个定时器在运行
+                startAutoPlay();
+            }
+        }
+        
+        // 上一段
+        function prevText() {
+            if (currentTextIndex > 0) {
+                currentTextIndex--;
+                showText(currentTextIndex);
+                // 重新启动自动播放
+                startAutoPlay();
+            }
+        }
+        
+        // 切换音频
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+        
+        // 切换自动播放
+        function toggleAutoPlay() {
+            autoPlay = !autoPlay;
+            autoBtn.textContent = '自动播放: ' + (autoPlay ? '开' : '关');
+            // 重新启动自动播放
+            startAutoPlay();
+        }
+        
+        // 初始化故事
+        function initStory() {
+            currentStory = getStoryFromUrl();
+            const story = getCurrentStory();
+            
+            // 更新背景图片
+            storyBg.src = story.background;
+            
+            // 显示第一个文本
+            currentTextIndex = 0;
+            showText(currentTextIndex);
+            
+            // 启动自动播放
+            startAutoPlay();
+        }
+        
+        // 启动自动播放
+        function startAutoPlay() {
+            // 清除之前的定时器
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
+            
+            // 启动新的定时器
+            if (autoPlay) {
+                autoPlayInterval = setInterval(() => {
+                    const story = getCurrentStory();
+                    if (currentTextIndex < story.texts.length - 1) {
+                        // 只前进，不后退
+                        currentTextIndex++;
+                        showText(currentTextIndex);
+                    } else {
+                        clearInterval(autoPlayInterval);
+                        autoPlayInterval = null;
+                    }
+                }, 4000); // 固定的时间间隔，确保故事按照统一的时间推进
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', initStory);
+    </script>
+</body>
+</html>

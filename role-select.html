@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色选择 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">登录</div>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- 角色选择页面 -->
+        <section class="role-select">
+            <h1 style="text-align: center; margin-bottom: 40px; color: var(--primary-color); font-size: 36px;">牦牛革命·抉择时刻</h1>
+            <div class="story-background" style="background-color: var(--white); border-radius: 12px; padding: 40px; margin-bottom: 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h2 style="font-size: 28px; margin-bottom: 25px; color: var(--primary-color); text-align: center;">故事背景</h2>
+                <p style="font-size: 16px; line-height: 1.8; margin-bottom: 15px;">1935年4月至1936年8月，红军三大主力相继转战阿坝州，翻越雪山、穿越草地，历时长达16个月。</p>
+                <p style="font-size: 16px; line-height: 1.8; margin-bottom: 15px;">红军缺粮断炊、濒临绝境，国民党反动派大肆恐吓，严禁群众支援红军。</p>
+                <p style="font-size: 16px; line-height: 1.8; margin-bottom: 15px;">但阿坝各族群众宁可牺牲自家生存希望，也要倾其所有支援红军，先后捐献粮食2000多万斤、牲畜20多万头，被毛泽东同志赞誉为<span style="font-weight: bold; color: var(--primary-color); font-size: 18px;">"牦牛革命"</span>。</p>
+                <p style="font-size: 16px; line-height: 1.8; margin-bottom: 30px;">这是藏羌汉各族人民用生命与信仰书写的忠诚与团结。</p>
+                <div class="audio-player" style="display: flex; justify-content: center;">
+                    <audio controls style="width: 100%; max-width: 400px;">
+                        <source src="#" type="audio/mpeg">
+                        您的浏览器不支持音频播放。
+                    </audio>
+                </div>
+            </div>
+            <div class="roles-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;">
+                <div class="role-card" style="background-color: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <img src="img/扎西.png" alt="藏族青年·扎西" class="role-card-img" style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="role-card-body" style="padding: 30px;">
+                        <h3 class="role-card-name" style="font-size: 24px; margin-bottom: 15px; color: var(--primary-color); text-align: center;">藏族青年·扎西</h3>
+                        <p class="role-card-desc" style="font-size: 16px; line-height: 1.6; margin-bottom: 25px; text-align: center;">松潘藏族牧民，家中仅有3头牦牛、半袋青稞，是全家越冬唯一希望。</p>
+                        <button class="role-card-btn" onclick="checkLoginAndGo('interactive-story.html')" style="width: 100%; padding: 15px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">开始体验</button>
+                    </div>
+                </div>
+                <div class="role-card" style="background-color: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <img src="img/羌族阿妈.png" alt="羌族老人·阿妈" class="role-card-img" style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="role-card-body" style="padding: 30px;">
+                        <h3 class="role-card-name" style="font-size: 24px; margin-bottom: 15px; color: var(--primary-color); text-align: center;">羌族老人·阿妈</h3>
+                        <p class="role-card-desc" style="font-size: 16px; line-height: 1.6; margin-bottom: 25px; text-align: center;">羌族村寨长者，目睹红军纪律如山，决心以全家口粮救助红军。</p>
+                        <button class="role-card-btn" onclick="checkLoginAndGo('interactive-story.html')" style="width: 100%; padding: 15px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">开始体验</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

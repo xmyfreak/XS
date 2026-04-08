@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思政资源包 - 雪山草地的回声</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 思政资源包页面样式 */
+        .ideological-resources {
+            padding: 30px 0;
+        }
+        
+        .resources-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 12px;
+        }
+        
+        .resources-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .resources-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .resources-badge {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .resources-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .resources-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .resources-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .resource-card {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .resource-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .resource-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .download-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .download-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .download-modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .download-modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .download-modal-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+        
+        .download-progress {
+            width: 100%;
+            height: 8px;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .download-progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-btn.primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .modal-btn.secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ideological-resources.html">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 思政资源包页面 -->
+        <section class="ideological-resources">
+            <div class="resources-header">
+                <h1>思政资源包</h1>
+                <p>为乡村学校提供丰富的长征精神教育资源</p>
+                <div class="resources-badge">乡村学校永久免费</div>
+            </div>
+            
+            <div class="resources-section">
+                <h2>资源包介绍</h2>
+                <p>思政资源包是我们为乡村学校精心打造的长征精神教育资源集合，包含了丰富的教学素材、课件、视频和活动方案，旨在帮助乡村学校开展生动有效的长征精神教育。</p>
+                <p>所有资源均经过专业教师团队精心设计和审核，符合教育教学要求，适合不同年龄段的学生使用。我们承诺对乡村学校永久免费开放，助力乡村教育事业发展。</p>
+            </div>
+            
+            <div class="resources-section">
+                <h2>资源包内容</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>长征精神教学课件</h3>
+                        <div class="resource-meta">
+                            <span>适合年龄：7-12岁</span>
+                            <span>文件大小：25MB</span>
+                        </div>
+                        <p>包含10个课时的教学课件，内容涵盖长征历史、重要事件、英雄人物和长征精神的现代意义，配有丰富的图片和视频资料。</p>
+                        <button class="download-btn" onclick="showDownloadModal('长征精神教学课件')">立即下载</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>红色故事绘本</h3>
+                        <div class="resource-meta">
+                            <span>适合年龄：4-8岁</span>
+                            <span>文件大小：15MB</span>
+                        </div>
+                        <p>以图文并茂的形式讲述长征中的感人故事，帮助低龄儿童理解长征精神，培养爱国主义情怀。</p>
+                        <button class="download-btn" onclick="showDownloadModal('红色故事绘本')">立即下载</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>长征历史资料包</h3>
+                        <div class="resource-meta">
+                            <span>适合年龄：12-18岁</span>
+                            <span>文件大小：40MB</span>
+                        </div>
+                        <p>包含详细的长征历史资料、地图、照片和文献，适合中学生进行历史研究和课题学习。</p>
+                        <button class="download-btn" onclick="showDownloadModal('长征历史资料包')">立即下载</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>长征精神实践活动方案</h3>
+                        <div class="resource-meta">
+                            <span>适合年龄：7-18岁</span>
+                            <span>文件大小：10MB</span>
+                        </div>
+                        <p>包含10个实践活动方案，如重走长征路、红色故事演讲比赛、长征精神主题班会等，帮助学校开展丰富多彩的德育活动。</p>
+                        <button class="download-btn" onclick="showDownloadModal('长征精神实践活动方案')">立即下载</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>教师教学指导手册</h3>
+                        <div class="resource-meta">
+                            <span>适合人群：教师</span>
+                            <span>文件大小：8MB</span>
+                        </div>
+                        <p>为教师提供详细的教学指导，包括教学目标、教学方法、评价方式和拓展活动建议，帮助教师更好地开展长征精神教育。</p>
+                        <button class="download-btn" onclick="showDownloadModal('教师教学指导手册')">立即下载</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>多媒体教学资源</h3>
+                        <div class="resource-meta">
+                            <span>适合年龄：7-18岁</span>
+                            <span>文件大小：50MB</span>
+                        </div>
+                        <p>包含长征相关的视频、音频、图片等多媒体资源，丰富教学内容，提高教学效果。</p>
+                        <button class="download-btn" onclick="showDownloadModal('多媒体教学资源')">立即下载</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="resources-section">
+                <h2>下载说明</h2>
+                <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 20px;">
+                    <li>所有资源对乡村学校永久免费开放</li>
+                    <li>下载前请确保您的设备有足够的存储空间</li>
+                    <li>下载后请遵守相关版权规定，仅用于教育教学目的</li>
+                    <li>如有任何问题，请联系我们的客服人员</li>
+                </ul>
+                <p>如果您是乡村学校的教师或工作人员，欢迎下载使用我们的思政资源包，助力长征精神的传承和教育。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 下载模态框 -->
+    <div class="download-modal" id="downloadModal">
+        <div class="download-modal-content">
+            <h3>下载资源包</h3>
+            <p id="downloadFileName">正在下载...</p>
+            <div class="download-progress">
+                <div class="download-progress-bar" id="downloadProgressBar"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeDownloadModal()">取消</button>
+                <button class="modal-btn primary" onclick="startDownload()">开始下载</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let currentDownloadFile = '';
+        let downloadInterval;
+        
+        // 显示下载模态框
+        function showDownloadModal(fileName) {
+            currentDownloadFile = fileName;
+            document.getElementById('downloadFileName').textContent = `正在准备下载：${fileName}`;
+            document.getElementById('downloadProgressBar').style.width = '0%';
+            document.getElementById('downloadModal').style.display = 'block';
+        }
+        
+        // 关闭下载模态框
+        function closeDownloadModal() {
+            clearInterval(downloadInterval);
+            document.getElementById('downloadModal').style.display = 'none';
+        }
+        
+        // 开始下载
+        function startDownload() {
+            let progress = 0;
+            document.getElementById('downloadFileName').textContent = `正在下载：${currentDownloadFile}`;
+            
+            downloadInterval = setInterval(() => {
+                progress += 5;
+                document.getElementById('downloadProgressBar').style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(downloadInterval);
+                    setTimeout(() => {
+                        alert('下载完成！');
+                        closeDownloadModal();
+                    }, 1000);
+                }
+            }, 200);
+        }
+    </script>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+</body>
+</html>

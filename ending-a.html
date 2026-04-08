@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结局反思 - 选择支援红军</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-left">
+                <div class="back-button" onclick="goBack()">←</div>
+                <a href="index.html" class="navbar-brand">雪山草地的回声</a>
+            </div>
+            <div class="navbar-center">
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li>
+                        <a href="digital-memory.html">
+                            公益数字档案库
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">史料免费开放</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            思政资源包
+                            <div style="font-size: 10px; color: var(--accent-color); margin-top: 2px;">乡村学校永久免费</div>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="public-welfare.html">公益行动</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">红色火种进校园</a></li>
+                            <li><a href="digital-memory.html">红色记忆守护</a></li>
+                            <li><a href="red-village.html">村寨回声</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about-us.html">关于我们</a></li>
+                </ul>
+            </div>
+            <div class="navbar-right">
+                <div class="user-avatar" onclick="goToPage('login.html')">
+                    微信用户
+                    <span class="free-badge" style="background-color: var(--primary-color); color: var(--white);">永久免费</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 顶部通栏 -->
+    <div class="top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            献礼红军长征胜利90周年 · 铸牢中华民族共同体意识
+        </marquee>
+    </div>
+    
+    <!-- 内容纠错悬浮按钮 -->
+    <button class="feedback-btn" onclick="showFeedbackModal()">内容纠错</button>
+    <div class="container">
+        <!-- 结局反思页面 -->
+        <section class="ending">
+            <h1 style="text-align: center; margin-bottom: 40px; color: var(--primary-color); font-size: 36px;">结局反思</h1>
+            <div class="ending-header" style="background-color: var(--white); border-radius: 12px; padding: 40px; margin-bottom: 40px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center;">
+                <h2 class="ending-title" style="font-size: 28px; margin-bottom: 25px; color: var(--primary-color);">【结局A: 选择支援红军】</h2>
+                <img src="img/long-march-1.jpg" alt="结局海报" class="ending-poster" style="width: 100%; max-width: 800px; height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 30px;">
+            </div>
+            <div class="ending-content" style="background-color: var(--white); border-radius: 12px; padding: 40px; margin-bottom: 40px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <div class="ending-section" style="margin-bottom: 40px;">
+                    <h2 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-color);">你的选择</h2>
+                    <div id="choiceContent">
+                        <p style="font-size: 16px; line-height: 1.8;">你选择把生存希望让给红军。</p>
+                        <p style="font-size: 16px; line-height: 1.8;">你把牦牛与青稞悄悄送到红军营地，转身消失在夜色里。</p>
+                    </div>
+                </div>
+                <div class="ending-section" style="margin-bottom: 40px;">
+                    <h2 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-color);">真实历史还原（官方史料原文）</h2>
+                    <p style="font-size: 16px; line-height: 1.8;">阿坝各族儿女倾其所有，为红军提供牲畜20多万头（只、匹）、粮食2000多万斤，其奉献精神被毛主席赞誉为<span style="font-weight: bold; color: var(--primary-color); font-size: 18px;">"牦牛革命"</span>。</p>
+                    <div class="ending-source" style="font-style: italic; color: var(--light-text); margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                        引自：阿坝州人民政府官网《山河淬剑 丰碑永铸》
+                    </div>
+                </div>
+                <div class="ending-section">
+                    <h2 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-color);">历史反思引导</h2>
+                    <p style="font-size: 16px; line-height: 1.8;">在生死抉择面前，阿坝各族群众选择了信仰与大义。</p>
+                    <p style="font-size: 16px; line-height: 1.8;">他们用最朴素的行动，证明了军民团结、民族同心的力量。</p>
+                    <p style="font-size: 16px; line-height: 1.8;">这就是长征精神在雪山草地间最温暖的模样。</p>
+                </div>
+            </div>
+            <div class="ending-actions" style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+                <button class="ending-btn" style="padding: 15px 30px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">完成打卡</button>
+                <button class="ending-btn" style="padding: 15px 30px; background-color: var(--primary-color); color: var(--white); border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">分享海报</button>
+                <button class="ending-btn secondary" onclick="goToPage('my-choice.html')" style="padding: 15px 30px; background-color: var(--secondary-color); color: var(--white); border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease;">返回故事列表</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-column">
+                <h3>纯公益声明</h3>
+                <p>本项目为纯公益学生实践项目，不注册商业主体、不开展任何盈利性经营活动，所有收入100%反哺公益服务。核心功能向阿坝州基层红色场馆、川内乡村中小学永久免费开放。</p>
+            </div>
+            <div class="footer-column">
+                <h3>指导与支持单位</h3>
+            </div>
+            <div class="footer-column">
+                <h3>联系与监督</h3>
+                <ul>
+                    <li>公众号二维码（标注「获取最新公益动态」）</li>
+                    <li>团队邮箱：3525700589@qq.com</li>
+                    <li><a href="#">公益公示</a>（链接年度公益白皮书、财务收支报告）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 红途数字实践团 | 内容经三级审核·严格遵守党史规范与民族政策 | 如有错误请联系我们纠正</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 所有故事的结局A内容
+        const endingsA = {
+            // 全部板块：长征路上的同心者 - 结局A
+            all: {
+                title: "【结局A: 隔岸观火，自保避祸】",
+                poster: "img/long-march-1.jpg",
+                choice: "你选择隔岸观火，自保避祸，拒绝向绝境中的红军伸出援手。",
+                history: "红军困死雪山草地，革命火种濒临熄灭，藏羌群众依旧深陷反动势力压迫，民族解放之路遥遥无期。",
+                reflection: "在生死抉择面前，个人的恐惧与自保本能可以理解，但历史证明，只有团结一心、共渡难关，才能实现民族的解放与复兴。",
+                source: "源自：中共阿坝州委党史研究室《红军长征在阿坝》、央视新闻、央广网、人民网"
+            },
+            // 藏族故事：牦牛革命 - 结局A
+            tibetan: {
+                title: "【结局A: 藏粮躲牛，闭门不出】",
+                poster: "img/long-march-3.jpg",
+                choice: "你选择藏粮躲牛，闭门不出，任由红军在饥寒绝境中苦苦挣扎。",
+                history: "扎西守着口粮苟全性命，却日日目睹红军战士倒在雪地，余生被愧疚与良知反复拷问，不得安宁。",
+                reflection: "个人的生存固然重要，但在民族大义面前，有时需要做出牺牲。那些为了革命事业而付出的人，将永远被历史铭记。",
+                source: "源自：中共阿坝州委党史研究室《红军长征在阿坝》、阿坝藏族羌族自治州人民政府官网、人民网《雪山草地踏寻红军踪迹》"
+            },
+            // 羌族故事：红色土司 - 结局A
+            qiang: {
+                title: "【结局A: 劝子投降，交出红军】",
+                poster: "img/an-deng-bang-memorial-1.png",
+                choice: "你选择劝子投降，交出红军，换取村寨与家族的片刻苟安。",
+                history: "安登榜投降后惨遭国民党杀害，卓玛与全寨民众遭清算，羌民依旧深陷苛税与压迫，苦难无尽。",
+                reflection: "在反动势力面前妥协退让，最终只能换来更深的苦难。只有坚定地站在正义一边，才能真正实现民族的解放与幸福。",
+                source: "源自：阿坝州党史研究室、《红色羌族土司—安登榜》"
+            },
+            // 红军故事：金色的鱼钩 - 结局A
+            redarmy: {
+                title: "【结局A: 留粮自食，独寻生路】",
+                poster: "img/hong-yuan-gan-ri-qiao-site-2.png",
+                choice: "你选择留粮自食，独寻生路，任由重病战友在草地中凋零。",
+                history: "老李勉强走出草地，却背负一生愧疚，革命队伍失去年轻力量，信仰之光蒙尘。",
+                reflection: "红军的胜利离不开无数像老班长这样的战士，他们用自己的生命诠释了什么是革命信仰和战友深情。",
+                source: "源自：红军长征回忆录、小学课文《金色的鱼钩》、中央党史和文献研究院《中国共产党长征简史》"
+            }
+        };
+        
+        // 从URL中获取故事参数
+        function getStoryFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const story = urlParams.get('story');
+            return story && endingsA[story] ? story : 'all';
+        }
+        
+        // 初始化结局内容
+        function initEnding() {
+            const story = getStoryFromUrl();
+            const ending = endingsA[story];
+            
+            // 更新标题
+            document.querySelector('.ending-title').textContent = ending.title;
+            
+            // 更新海报
+            document.querySelector('.ending-poster').src = ending.poster;
+            
+            // 更新选择内容
+            const choiceSection = document.querySelector('.ending-section:nth-child(1)');
+            const choiceContent = choiceSection.querySelector('div');
+            if (choiceContent) {
+                choiceContent.innerHTML = `<p style="font-size: 16px; line-height: 1.8;">${ending.choice}</p>`;
+            } else {
+                choiceSection.querySelector('p:nth-child(2)').textContent = ending.choice;
+            }
+            
+            // 更新历史还原
+            const historySection = document.querySelector('.ending-section:nth-child(2)');
+            historySection.querySelector('p:nth-child(2)').textContent = ending.history;
+            historySection.querySelector('.ending-source').textContent = ending.source;
+            
+            // 更新历史反思
+            const reflectionSection = document.querySelector('.ending-section:nth-child(3)');
+            reflectionSection.querySelector('p:nth-child(2)').textContent = ending.reflection;
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            initEnding();
+            
+            // 标记为已体验
+            const urlParams = new URLSearchParams(window.location.search);
+            const story = urlParams.get('story') || 'all';
+            const choice = urlParams.get('choice') || 'a';
+            const storyId = `story-${story}`;
+            
+            // 检查登录状态
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            if (isLoggedIn) {
+                // 获取用户ID
+                const userId = localStorage.getItem('userId');
+                if (!userId) return;
+                
+                const checkedStories = JSON.parse(localStorage.getItem(`${userId}_checkedStories`) || '[]');
+                if (!checkedStories.includes(storyId)) {
+                    checkedStories.push(storyId);
+                    localStorage.setItem(`${userId}_checkedStories`, JSON.stringify(checkedStories));
+                    
+                    // 更新体验数
+                    updateExperienceCount();
+                }
+            }
+        });
+    </script>
+
+    <!-- 内容纠错模态框 -->
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>内容纠错</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">纠错类型：</label>
+                    <select id="feedbackType">
+                        <option value="content">内容错误</option>
+                        <option value="link">链接错误</option>
+                        <option value="image">图片错误</option>
+                        <option value="other">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContent">详细描述：</label>
+                    <textarea id="feedbackContent" rows="4" placeholder="请详细描述您发现的问题..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackContact">联系方式（选填）：</label>
+                    <input type="text" id="feedbackContact" placeholder="请留下您的联系方式，以便我们回复...">
+                </div>
+                <button type="submit" class="btn btn-primary">提交纠错</button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+</body>
+</html>
